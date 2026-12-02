@@ -2,7 +2,7 @@
 // drawn in code: plants at five growth stages, tools, weather, the
 // gardener, and the season calendar the judge asked to see on screen.
 
-import { CROPS, CROP_ORDER, FESTIVAL_GOAL, SEASONS, seasonOf, sellPriceFor, weatherOn } from './crops.js';
+import { CROPS, CROP_ORDER, FESTIVAL_GOAL, SEASONS, TOTAL_DAYS, seasonOf, sellPriceFor, weatherOn } from './crops.js';
 import { TANK_CAPACITY, basketCount } from './state.js';
 import { isReady } from './garden.js';
 
@@ -245,7 +245,7 @@ function renderBasket(state, el) {
 export function render(state, els) {
   const { season, dayInSeason } = seasonOf(state.day);
   const weather = weatherOn(state.day);
-  const tomorrow = state.day + 1 < 36 ? weatherOn(state.day + 1) : null;
+  const tomorrow = state.day + 1 < TOTAL_DAYS ? weatherOn(state.day + 1) : null;
 
   els.coinCount.textContent = String(state.coins);
   els.goalFill.style.width = `${Math.min(100, Math.round((state.lifetimeEarned / FESTIVAL_GOAL) * 100))}%`;
@@ -269,7 +269,7 @@ export function render(state, els) {
   els.weatherBanner.innerHTML = state.over
     ? 'The year is over. Time to count the coins.'
     : `Today: ${weatherIcon(weather.id, 15)} ${weather.name}${tomorrow ? ` · Tomorrow: ${weatherIcon(tomorrow.id, 15)} ${tomorrow.name}` : ''}`;
-  els.seasonClock.textContent = `Day ${Math.min(state.day + 1, 36)} of 36 · ${season.name}`;
+  els.seasonClock.textContent = `Day ${Math.min(state.day + 1, TOTAL_DAYS)} of ${TOTAL_DAYS} · ${season.name}`;
   els.toast.textContent = state.log;
 
   renderField(state, els.field);
