@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunpatch Garden — a tiny farming year</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"></div>
+      <div>
+        <h1>Sunpatch Garden</h1>
+        <p id="tagline">One year, twelve beds, one Harvest Festival.</p>
+      </div>
+    </div>
+    <div id="calendar-wrap">
+      <div id="calendar-title">Season calendar <span id="calendar-hint">— weather forecast included</span></div>
+      <div id="calendar"></div>
+    </div>
+    <div id="purse">
+      <div id="coins"><span class="coin-icon" aria-hidden="true"></span><span id="coin-count">0</span></div>
+      <div id="goal">
+        <div id="goal-label">Festival goal: 600 coins</div>
+        <div id="goal-bar"><div id="goal-fill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="layout">
+    <aside id="toolbox" class="panel">
+      <h2>Tools</h2>
+      <div id="tools"></div>
+      <div id="hand-card">
+        <div id="gardener" aria-hidden="true"></div>
+        <div id="hand-label">In hand: <strong id="hand-name">Watering Can</strong></div>
+      </div>
+      <div id="tank-card">
+        <div class="tank-title">Water tank <span id="tank-count"></span></div>
+        <div id="tank-bar"><div id="tank-fill"></div></div>
+        <button id="refill-btn" type="button">Refill at the well (1 energy)</button>
+      </div>
+      <div id="energy-card">
+        <div class="tank-title">Energy today</div>
+        <div id="energy-pips"></div>
+      </div>
+    </aside>
+
+    <section id="field-wrap">
+      <div id="field-head">
+        <div id="day-banner"></div>
+        <div id="weather-banner"></div>
+      </div>
+      <div id="field"></div>
+      <div id="toast" role="status"></div>
+    </section>
+
+    <aside id="stores" class="panel">
+      <section id="seed-shelf">
+        <h2>Seed shelf</h2>
+        <div id="seeds"></div>
+      </section>
+      <section id="basket-box">
+        <h2>Harvest basket</h2>
+        <div id="basket"></div>
+        <button id="sell-btn" type="button">Sell the whole basket</button>
+      </section>
+      <section id="almanac">
+        <h2>Almanac</h2>
+        <p id="almanac-text"></p>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="bottombar">
+    <div id="season-clock"></div>
+    <div id="tip">Pick a tool, then click a bed. Water every day or two — thirsty crops stop growing.</div>
+    <button id="end-day-btn" type="button">End the day ▸</button>
+  </footer>
+</div>
+
+<div id="overlay" hidden>
+  <div id="overlay-card">
+    <h2 id="overlay-title"></h2>
+    <p id="overlay-body"></p>
+    <button id="overlay-btn" type="button">Plant a new year</button>
+  </div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

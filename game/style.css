@@ -1,0 +1,213 @@
+/* Sunpatch Garden — warm paper-and-meadow palette, flat shapes, no images. */
+:root {
+  --ink: #3d2c1e;
+  --paper: #fdf6e3;
+  --paper-dim: #f3e8cf;
+  --meadow: #79b657;
+  --meadow-deep: #55863a;
+  --sky: #ffe9a8;
+  --accent: #e2703a;
+  --accent-deep: #c2541f;
+  --soil-dry: #b0824f;
+  --soil-moist: #845c33;
+  --soil-wet: #5f4125;
+  --line: #d9c9a3;
+  --good: #3f8f3a;
+  --warn: #c2541f;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: linear-gradient(180deg, #ffeec0 0, #fdf6e3 150px, #e9f3d8 150px, #dcecc8 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+#app { max-width: 1280px; margin: 0 auto; padding: 8px 12px 10px; }
+
+/* ---------- top bar ---------- */
+#topbar {
+  display: flex; gap: 18px; align-items: stretch;
+  background: var(--paper);
+  border: 2px solid var(--line); border-radius: 14px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 0 rgba(61, 44, 30, 0.08);
+}
+#brand { display: flex; gap: 10px; align-items: center; min-width: 218px; }
+#brand h1 { margin: 0; font-size: 22px; letter-spacing: 0.5px; color: var(--meadow-deep); }
+#tagline { margin: 2px 0 0; font-size: 12px; color: #8a7355; }
+#logo { width: 46px; height: 46px; flex: none; }
+
+#calendar-wrap { flex: 1; }
+#calendar-title { font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #8a7355; margin-bottom: 3px; }
+#calendar-hint { text-transform: none; letter-spacing: 0; font-weight: normal; }
+#calendar { display: flex; gap: 10px; }
+.season-block { flex: 1; }
+.season-name { font-size: 12px; font-weight: bold; margin-bottom: 3px; }
+.season-name.spring { color: #4d9e57; }
+.season-name.summer { color: #d18a13; }
+.season-name.autumn { color: #c2541f; }
+.day-cells { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+.day-cell {
+  position: relative; height: 20px; border-radius: 5px;
+  background: #fffdf4; border: 1px solid var(--line);
+  font-size: 9px; color: #8a7355; text-align: center; line-height: 1;
+  padding-top: 2px;
+}
+.day-cell svg { display: block; margin: 1px auto 0; }
+.day-cell.past { opacity: 0.45; }
+.day-cell.today { border: 2px solid var(--accent); background: #fff3d6; font-weight: bold; color: var(--ink); }
+
+#purse { min-width: 168px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+#coins { font-size: 26px; font-weight: bold; display: flex; align-items: center; gap: 7px; }
+.coin-icon {
+  width: 22px; height: 22px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 35% 35%, #ffe066, #f2b705 70%, #d99a00);
+  border: 2px solid #b97e00;
+}
+#goal-label { font-size: 12px; color: #8a7355; margin-bottom: 3px; }
+#goal-bar { height: 12px; border-radius: 6px; background: #eee2c4; border: 1px solid var(--line); overflow: hidden; }
+#goal-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--meadow), var(--meadow-deep)); transition: width 0.4s; }
+
+/* ---------- layout ---------- */
+#layout { display: flex; gap: 10px; margin-top: 10px; }
+.panel {
+  background: var(--paper); border: 2px solid var(--line); border-radius: 14px;
+  padding: 10px; box-shadow: 0 2px 0 rgba(61, 44, 30, 0.08);
+}
+.panel h2, #stores h2 {
+  margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: #8a7355;
+}
+#toolbox { width: 208px; flex: none; display: flex; flex-direction: column; gap: 9px; }
+#stores { width: 272px; flex: none; display: flex; flex-direction: column; gap: 12px; }
+#field-wrap { flex: 1; min-width: 0; }
+
+/* ---------- tools ---------- */
+#tools { display: flex; flex-direction: column; gap: 8px; }
+.tool {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 5px 8px; border-radius: 10px; cursor: pointer;
+  background: #fffdf4; border: 2px solid var(--line);
+  font: inherit; font-size: 14px; font-weight: bold; color: var(--ink); text-align: left;
+}
+.tool svg { flex: none; }
+.tool small { display: block; font-weight: normal; font-size: 11px; color: #8a7355; }
+.tool.selected { border-color: var(--accent); background: #fff0da; box-shadow: 0 0 0 2px rgba(226, 112, 58, 0.25); }
+.tool:disabled { opacity: 0.45; cursor: default; }
+
+#hand-card { background: #eef6df; border: 2px dashed var(--meadow); border-radius: 10px; padding: 8px; text-align: center; }
+#gardener { width: 64px; height: 73px; margin: 0 auto 2px; }
+#gardener svg { width: 64px; height: 73px; }
+#hand-label { font-size: 13px; }
+
+.tank-title { font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: #8a7355; margin-bottom: 5px; }
+#tank-bar { height: 12px; border-radius: 6px; background: #e3edf7; border: 1px solid #b9cee4; overflow: hidden; margin-bottom: 6px; }
+#tank-fill { height: 100%; background: linear-gradient(90deg, #57a7e8, #2f7fc4); transition: width 0.3s; }
+#refill-btn, #sell-btn {
+  width: 100%; padding: 6px; border-radius: 9px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: bold;
+  background: var(--meadow); color: #fff; border: 2px solid var(--meadow-deep);
+}
+#refill-btn:hover, #sell-btn:hover { background: var(--meadow-deep); }
+#energy-pips { display: flex; gap: 3px; flex-wrap: wrap; }
+.pip { width: 14px; height: 14px; border-radius: 50%; background: #f2b705; border: 1.5px solid #b97e00; }
+.pip.spent { background: #e7dcc0; border-color: var(--line); }
+
+/* ---------- field ---------- */
+#field-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 4px 6px; }
+#day-banner { font-size: 18px; font-weight: bold; color: var(--meadow-deep); }
+#weather-banner { font-size: 14px; color: #8a7355; }
+#field {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  background: linear-gradient(180deg, #8fce6e, var(--meadow));
+  border: 2px solid var(--meadow-deep); border-radius: 14px; padding: 10px;
+}
+.bed {
+  position: relative; border-radius: 10px; min-height: 99px; cursor: pointer;
+  border: 3px solid #6e4a2a; padding: 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  transition: transform 0.08s;
+}
+.bed:hover { transform: translateY(-2px); }
+.bed.grass { background: repeating-linear-gradient(45deg, #69a84b, #69a84b 8px, #5f9c43 8px, #5f9c43 16px); border-color: #4d7d35; }
+.bed.dry { background: var(--soil-dry); }
+.bed.moist { background: var(--soil-moist); }
+.bed.wet { background: var(--soil-wet); }
+.bed .plant { width: 62px; height: 55px; pointer-events: none; }
+.bed .bed-tag {
+  margin-top: 2px; background: rgba(253, 246, 227, 0.92); border-radius: 6px;
+  font-size: 11px; padding: 1px 7px; text-align: center; line-height: 1.35; white-space: nowrap;
+}
+.bed .drops { position: absolute; top: 5px; left: 7px; font-size: 11px; letter-spacing: 1px; }
+.bed .pest { position: absolute; top: 4px; right: 6px; width: 26px; height: 26px; animation: wiggle 0.7s infinite alternate; }
+.bed .weed { position: absolute; bottom: 26px; right: 8px; width: 30px; height: 30px; }
+.bed.ready { box-shadow: 0 0 0 3px #ffd94d, 0 0 14px 3px rgba(255, 217, 77, 0.8); }
+.bed.withered { filter: saturate(0.35); }
+@keyframes wiggle { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
+#toast {
+  min-height: 20px; margin-top: 6px; text-align: center;
+  font-size: 14px; font-weight: bold; color: var(--accent-deep);
+}
+
+/* ---------- stores ---------- */
+.seed-row {
+  display: flex; gap: 9px; align-items: center; padding: 4px 7px; margin-bottom: 5px;
+  background: #fffdf4; border: 2px solid var(--line); border-radius: 10px; cursor: pointer; width: 100%;
+  font: inherit; text-align: left; color: var(--ink);
+}
+.seed-row.selected { border-color: var(--accent); background: #fff0da; }
+.seed-row .seed-art { width: 34px; height: 34px; flex: none; }
+.seed-art svg { width: 100%; height: 100%; display: block; }
+.seed-row .seed-name { font-weight: bold; font-size: 14px; }
+.seed-row .seed-meta { font-size: 11px; color: #8a7355; line-height: 1.3; }
+.seed-row .seed-count { margin-left: auto; text-align: right; font-size: 12px; }
+.seed-row .buy {
+  display: inline-block; margin-top: 3px; padding: 2px 9px; border-radius: 7px;
+  background: var(--accent); color: #fff; font-weight: bold; font-size: 12px; border: none; cursor: pointer; font: inherit;
+}
+.seed-row .buy:hover { background: var(--accent-deep); }
+.prime { color: var(--accent-deep); font-weight: bold; }
+
+#basket { display: flex; flex-direction: column; gap: 5px; margin-bottom: 9px; min-height: 30px; }
+.basket-row { display: flex; align-items: center; gap: 8px; font-size: 13px; background: #fffdf4; border: 1.5px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+.basket-row .seed-art { width: 26px; height: 26px; }
+.basket-row b { margin-left: auto; }
+#basket .empty, #almanac-text { font-size: 13px; color: #8a7355; }
+#almanac-text { line-height: 1.5; margin: 0; }
+
+/* ---------- bottom bar ---------- */
+#bottombar {
+  margin-top: 8px; display: flex; align-items: center; gap: 16px;
+  background: var(--paper); border: 2px solid var(--line); border-radius: 14px; padding: 8px 12px;
+}
+#season-clock { font-weight: bold; font-size: 15px; white-space: nowrap; }
+#tip { flex: 1; font-size: 13px; color: #8a7355; text-align: center; }
+#end-day-btn {
+  padding: 8px 22px; border-radius: 11px; cursor: pointer; white-space: nowrap;
+  font: inherit; font-size: 17px; font-weight: bold;
+  background: var(--accent); color: #fff; border: 2px solid var(--accent-deep);
+}
+#end-day-btn:hover { background: var(--accent-deep); }
+
+/* ---------- overlay ---------- */
+#overlay {
+  position: fixed; inset: 0; background: rgba(61, 44, 30, 0.55);
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  background: var(--paper); border: 3px solid var(--meadow-deep); border-radius: 18px;
+  padding: 30px 38px; text-align: center; max-width: 480px; box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+#overlay-card h2 { margin: 0 0 10px; color: var(--meadow-deep); font-size: 28px; }
+#overlay-card p { line-height: 1.6; font-size: 15px; }
+#overlay-btn {
+  margin-top: 12px; padding: 11px 24px; border-radius: 10px; cursor: pointer;
+  font: inherit; font-size: 16px; font-weight: bold;
+  background: var(--meadow); color: #fff; border: 2px solid var(--meadow-deep);
+}
